@@ -12,4 +12,8 @@ io.on("connection", (socket) => {
   socket.emit("sapa", { pesan: "Halo dari server DLS" });
   socket.on("disconnect", () => console.log("Keluar:", socket.id));
 });
-server.listen(process.env.PORT, () => console.log("Server jalan"));
+
+const db = require("./db");
+db.migrate().then(() => {
+  server.listen(process.env.PORT, () => console.log("Server jalan"));
+});
